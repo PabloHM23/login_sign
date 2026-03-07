@@ -37,11 +37,21 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Screens_main_login_signTheme {
+                var currentScreen by remember { mutableStateOf("login") }
+
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+
+                    if (currentScreen == "login") {
+                        Greeting(
+                            name = "App",
+                            modifier = Modifier.padding(innerPadding),
+                            onNavigateToRegister = { currentScreen = "register" }
+                        )
+                    } else {
+                        RegisterScreen(
+                            onBackToLogin = { currentScreen = "login" }
+                        )
+                    }
                 }
             }
         }
@@ -49,7 +59,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
+fun Greeting(name: String, modifier: Modifier = Modifier, onNavigateToRegister:() -> Unit) {
     var user by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
 
@@ -81,7 +91,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
                 Text("Ingresar")
             }
 
-            TextButton(onClick = {  }) {
+            TextButton(onClick = onNavigateToRegister) {
                 Text("Crear cuenta nueva")
             }
         }
